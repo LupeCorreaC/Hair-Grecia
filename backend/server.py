@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_FILE = Path(os.getenv('HAIR_DB_PATH', str(ROOT / 'backend' / 'hair_grecia.sqlite3')))
-PORT = int(os.getenv('HAIR_API_PORT', '8000'))
+PORT = int(os.getenv('PORT', os.getenv('HAIR_API_PORT', '8000')))
 CORS_ORIGIN = os.getenv('HAIR_CORS_ORIGIN', 'http://localhost:5173')
 
 # Valores iniciales tomados de las páginas HTML entregadas. Son datos de demostración.
@@ -344,8 +344,8 @@ def json_handler(db_path):
 
 def run():
     init_db()
-    server=ThreadingHTTPServer(('127.0.0.1',PORT),json_handler(DB_FILE))
-    print(f'HAIR GRECIA: http://localhost:{PORT}/api/health')
+    server=ThreadingHTTPServer(('0.0.0.0',PORT),json_handler(DB_FILE))
+    print(f'HAIR GRECIA: http://localhost:{PORT}/api/health') 
     print('Swagger/OpenAPI: abrir docs/openapi.yaml en https://editor.swagger.io/ (solo si puedes acceder a Internet).')
     try:
         server.serve_forever()
